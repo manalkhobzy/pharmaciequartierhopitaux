@@ -9,12 +9,13 @@ export const PHARMACIE = {
   // dédiée de la pharmacie, modifier uniquement ces 2 lignes.
   whatsapp: "212627907121",
   whatsappDisplay: "06 27 90 71 21",
-  email: "",
   instagram: "pharmaquartierdeshopitaux",
-  instagramUrl: "https://instagram.com/pharmaquartierdeshopitaux",
-  googleMapsUrl: "https://maps.google.com/?q=279+Bd+Abdelmoumen+Casablanca",
+  instagramUrl: "https://www.instagram.com/pharmaquartierdeshopitaux/",
+  // Carte : recherche par nom + adresse, Google place le repère sur la fiche de la pharmacie.
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Pharmacie+Quartier+des+H%C3%B4pitaux%2C+279+Boulevard+Abdelmoumen%2C+Casablanca",
   googleMapsEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3324.1!2d-7.6254!3d33.5992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s279+Bd+Abdelmoumen+Casablanca!5e0!3m2!1sfr!2sma!4v1",
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sPharmacie+Quartier+des+H%C3%B4pitaux,+279+Boulevard+Abdelmoumen,+Casablanca!6i17!3m1!1sfr!5m1!1sfr",
   noteGoogle: 4.9, // repli si l'API Places ne répond pas (relevé du 16/09/2026)
   nbAvis: 28,
   anneeCreation: 1979,
