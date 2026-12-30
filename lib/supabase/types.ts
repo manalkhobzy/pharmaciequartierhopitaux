@@ -50,3 +50,20 @@ export interface Membre {
 
 export type MembreInsert = Omit<Membre, 'id' | 'created_at' | 'updated_at'>
 export type MembreUpdate = Partial<MembreInsert>
+
+export interface Garde {
+  id: string
+  /** Premier jour de garde, YYYY-MM-DD */
+  date_debut: string
+  /** Dernier jour de garde (inclus), YYYY-MM-DD */
+  date_fin: string
+  /** HH:MM */
+  heure_ouverture: string
+  /** HH:MM, '00:00' = minuit */
+  heure_fermeture: string
+  /** Nombre de jours avant la garde où le bandeau l'annonce */
+  jours_annonce: number
+  note: string
+  created_at: string
+  updated_at: string
+}

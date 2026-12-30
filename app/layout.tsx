@@ -3,6 +3,8 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
+import GardeBanner from "@/components/layout/GardeBanner"
+import { getGardeAffichee, type GardeAffichee } from "@/lib/gardes"
 import { PHARMACIE } from '@/lib/constants'
 
 const inter = Inter({
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const jsonLd = {
+const baseJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Pharmacy", "LocalBusiness"],
   name: "Pharmacie & Para Quartier des Hôpitaux",
@@ -63,13 +65,40 @@ const jsonLd = {
   geo: { "@type": "GeoCoordinates", latitude: "33.5992", longitude: "-7.6254" },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const JOURS_SCHEMA = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+  .map((d) => `https://schema.org/${d}`)
+
+// Pendant une garde (ou juste avant), on ajoute ses horaires exceptionnels,
+// bornés par validFrom / validThrough, pour que Google puisse les reprendre.
+function buildJsonLd(affichee: GardeAffichee | null) {
+  if (!affichee) return baseJsonLd
+  const { garde } = affichee
+  return {
+    ...baseJsonLd,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: JOURS_SCHEMA,
+        opens: garde.heure_ouverture,
+        closes: garde.heure_fermeture === "00:00" ? "23:59" : garde.heure_fermeture,
+        validFrom: garde.date_debut,
+        validThrough: garde.date_fin,
+      },
+    ],
+  }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const garde = await getGardeAffichee()
+  const jsonLd = buildJsonLd(garde)
+
   return (
     <html lang="fr" className={inter.variable}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
+        <GardeBanner garde={garde} />
         <Header />
         <main>{children}</main>
         <Footer />

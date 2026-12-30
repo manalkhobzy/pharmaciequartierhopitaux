@@ -6,6 +6,8 @@ import { getConseilDuMois, getCategories } from '@/lib/articles'
 import { getActiveSlides } from '@/lib/slides'
 import type { Article } from '@/lib/supabase/types'
 import { PHARMACIE } from '@/lib/constants'
+import { getGardeAffichee, type GardeAffichee } from '@/lib/gardes'
+import { aujourdhuiCasablanca, ajouterJours, jourSemaine, estJourDeGarde } from '@/lib/garde-utils'
 
 // ─── DONNÉES ────────────────────────────────────────────────────────────────
 
@@ -65,8 +67,12 @@ function InfoBar() {
   )
 }
 
-function WelcomeSection() {
-  const today = new Date().getDay()
+function WelcomeSection({ garde }: { garde: GardeAffichee | null }) {
+  // Jour courant à l'heure de Casablanca (le serveur peut être sur un autre fuseau)
+  const aujourdhui = aujourdhuiCasablanca()
+  const today = jourSemaine(aujourdhui)
+  const lundi = ajouterJours(aujourdhui, -((today + 6) % 7))
+  const enGarde = garde?.statut === 'en_cours'
   return (
     <section className="pt-6 pb-12 bg-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -84,14 +90,32 @@ function WelcomeSection() {
           <div className="rounded-lg overflow-hidden border border-gray-200">
             <div className="bg-navy px-4 py-2 flex items-center justify-between">
               <span className="text-white font-bold text-sm">Horaires d&apos;ouverture</span>
+              {enGarde && (
+                <span className="bg-pharmacy-green text-white text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full">
+                  De garde
+                </span>
+              )}
             </div>
             <div className="divide-y divide-gray-100">
               {HORAIRES.map((h) => {
                 const isToday = h.dayIndex === today
+                // Date de ce jour dans la semaine en cours (lundi → dimanche)
+                const date = ajouterJours(lundi, (h.dayIndex + 6) % 7)
+                const deGarde = garde !== null && estJourDeGarde(garde.garde, date)
+                const heures = deGarde
+                  ? `${garde.garde.heure_ouverture} – ${garde.garde.heure_fermeture}`
+                  : h.heures
                 return (
                   <div key={h.jour} className={`flex items-center justify-between px-4 py-2 text-sm ${isToday ? 'bg-navy/5 font-bold text-navy' : 'text-gray-700'}`}>
                     <span className={`w-8 ${isToday ? 'text-navy' : 'text-gray-500'}`}>{h.jour}</span>
-                    <span className={isToday ? 'text-navy font-bold' : ''}>{h.heures}</span>
+                    <span className={`flex items-center gap-2 ${isToday ? 'text-navy font-bold' : ''}`}>
+                      {deGarde && (
+                        <span className="text-[10px] font-bold uppercase tracking-wide text-pharmacy-green bg-pharmacy-green/10 px-1.5 py-0.5 rounded">
+                          garde
+                        </span>
+                      )}
+                      {heures}
+                    </span>
                   </div>
                 )
               })}
@@ -290,17 +314,18 @@ function InstagramSection() {
 // ─── PAGE PRINCIPALE (Server Component) ─────────────────────────────────────
 
 export default async function HomePage() {
-  const [conseil, slides, categories] = await Promise.all([
+  const [conseil, slides, categories, garde] = await Promise.all([
     getConseilDuMois(),
     getActiveSlides(),
     getCategories(),
+    getGardeAffichee(),
   ])
 
   return (
     <>
       <HeroCarousel slides={slides} />
       <InfoBar />
-      <WelcomeSection />
+      <WelcomeSection garde={garde} />
       <ConseilsActualites conseil={conseil} categories={categories} />
       <ClickCollect />
       <ServicesIcons />
