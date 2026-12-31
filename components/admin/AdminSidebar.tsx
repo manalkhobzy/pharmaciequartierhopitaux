@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LayoutDashboard, FileText, PlusCircle, LogOut, Cross, Images, SlidersHorizontal, Users, UserPlus, Menu, X, Moon, CalendarPlus } from 'lucide-react'
+import { LayoutDashboard, FileText, PlusCircle, LogOut, Cross, Images, SlidersHorizontal, Users, UserPlus, Menu, X, Moon, CalendarPlus, ShoppingBag, PackagePlus } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 const SECTIONS = [
@@ -25,6 +25,13 @@ const SECTIONS = [
     items: [
       { href: '/admin/slides', label: 'Slider homepage', icon: Images, exact: false },
       { href: '/admin/slides/nouveau', label: 'Nouveau slide', icon: SlidersHorizontal, exact: true },
+    ],
+  },
+  {
+    label: 'Parapharmacie',
+    items: [
+      { href: '/admin/selection', label: 'Sélection du moment', icon: ShoppingBag, exact: false },
+      { href: '/admin/selection/nouveau', label: 'Nouveau produit', icon: PackagePlus, exact: true },
     ],
   },
   {

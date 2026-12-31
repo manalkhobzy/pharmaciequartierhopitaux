@@ -2,6 +2,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Sun, Syringe, Leaf, Apple, FileText, ShoppingBag, FlaskConical, Droplets, ChevronRight, Camera, MessageCircle, Clock, Heart, Shield, type LucideIcon } from 'lucide-react'
 import HeroCarousel from '@/components/home/HeroCarousel'
+import SelectionPara from '@/components/shared/SelectionPara'
+import { PARA_HREF, PARA_VISIBLE } from '@/lib/selection-para'
+import { getProduitsSelection } from '@/lib/produits-selection'
 import { getConseilDuMois, getCategories } from '@/lib/articles'
 import { getActiveSlides } from '@/lib/slides'
 import type { Article } from '@/lib/supabase/types'
@@ -23,7 +26,7 @@ const HORAIRES = [
 
 const SERVICES: { label: string; description: string; Icon: LucideIcon; iconBg: string; iconColor: string; href: string }[] = [
   { label: "Envoi d'ordonnance", description: 'Photo WhatsApp · prête en 1h', Icon: FileText, iconBg: '#E8F5EE', iconColor: '#1B6B4A', href: '/ordonnance' },
-  { label: 'Parapharmacie', description: 'Dermo-cosmétique, hygiène, nutrition', Icon: ShoppingBag, iconBg: '#EFF6FF', iconColor: '#1565C0', href: '/nos-services' },
+  { label: 'Parapharmacie', description: 'Dermo-cosmétique, hygiène, nutrition', Icon: ShoppingBag, iconBg: '#EFF6FF', iconColor: '#1565C0', href: PARA_HREF },
   { label: 'Préparations magistrales', description: 'Formules personnalisées sur mesure', Icon: FlaskConical, iconBg: '#F5F3FF', iconColor: '#7C3AED', href: '/nos-services' },
   { label: 'Phytothérapie', description: 'Plantes médicinales & remèdes naturels', Icon: Leaf, iconBg: '#F0FDF4', iconColor: '#16A34A', href: '/nos-services' },
   { label: 'Aromathérapie', description: 'Huiles essentielles & bien-être', Icon: Droplets, iconBg: '#FFF7ED', iconColor: '#EA580C', href: '/nos-services' },
@@ -122,6 +125,25 @@ function WelcomeSection({ garde }: { garde: GardeAffichee | null }) {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+async function SelectionDuMoment() {
+  const produits = await getProduitsSelection()
+  if (produits.length === 0) return null
+
+  return (
+    <section className="py-12 bg-gray-50 border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+          <h2 className="text-2xl font-bold text-gray-900">La sélection du moment</h2>
+          <Link href={PARA_HREF} className="text-navy text-sm font-medium hover:underline inline-flex items-center gap-1">
+            Voir la parapharmacie <ChevronRight size={15} />
+          </Link>
+        </div>
+        <SelectionPara produits={produits} />
       </div>
     </section>
   )
@@ -326,6 +348,7 @@ export default async function HomePage() {
       <HeroCarousel slides={slides} />
       <InfoBar />
       <WelcomeSection garde={garde} />
+      {PARA_VISIBLE && <SelectionDuMoment />}
       <ConseilsActualites conseil={conseil} categories={categories} />
       <ClickCollect />
       <ServicesIcons />

@@ -67,3 +67,19 @@ export interface Garde {
   created_at: string
   updated_at: string
 }
+
+/** Produit de « La sélection du moment » (accueil + page Parapharmacie) */
+export interface ProduitSelection {
+  id: string
+  nom: string
+  /** Contenance affichée sous le nom */
+  format: string
+  description: string
+  /** Étiquette d'offre, null s'il n'y en a pas */
+  offre: string | null
+  image_url: string | null
+  order_index: number
+  active: boolean
+  created_at: string
+  updated_at: string
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { PHARMACIE } from '@/lib/constants'
+import { PARA_HREF } from '@/lib/selection-para'
 
 export default function Footer() {
   return (
@@ -66,13 +67,13 @@ export default function Footer() {
           <h4 className="font-semibold text-xs uppercase tracking-wider text-gray-400 mb-3">Nos services</h4>
           <ul className="space-y-2 text-gray-400">
             {[
-              'Ordonnance WhatsApp',
-              'Parapharmacie',
-              'Préparations magistrales',
-              'Phytothérapie',
+              { label: 'Ordonnance WhatsApp', href: '/nos-services' },
+              { label: 'Parapharmacie', href: PARA_HREF },
+              { label: 'Préparations magistrales', href: '/nos-services' },
+              { label: 'Phytothérapie', href: '/nos-services' },
             ].map(s => (
-              <li key={s}>
-                <Link href="/nos-services" className="hover:text-white transition-colors text-xs">{s}</Link>
+              <li key={s.label}>
+                <Link href={s.href} className="hover:text-white transition-colors text-xs">{s.label}</Link>
               </li>
             ))}
           </ul>
