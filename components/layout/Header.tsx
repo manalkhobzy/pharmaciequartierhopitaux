@@ -32,17 +32,17 @@ export default function Header() {
         </div>
 
         {/* HEADER PRINCIPAL — blanc */}
-        <div className="bg-white border-b border-gray-200 px-6 py-3">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
 
             {/* LOGO */}
-            <Link href="/" className="flex items-center gap-3 bg-navy rounded-lg px-3 py-2 shrink-0">
+            <Link href="/" className="flex items-center gap-3 bg-navy rounded-lg px-3 py-2 min-w-0">
               <Image
                 src="/images/logo.webp"
                 alt="Logo Pharmacie & Para Quartier des Hôpitaux"
                 width={200}
                 height={45}
-                className="h-10 w-auto object-contain"
+                className="h-10 w-auto max-w-full object-contain"
                 priority
               />
             </Link>
@@ -66,7 +66,7 @@ export default function Header() {
             </div>
 
             {/* BURGER mobile */}
-            <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+            <button className="lg:hidden shrink-0 p-2 -mr-2" onClick={() => setOpen(!open)} aria-label="Menu">
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 

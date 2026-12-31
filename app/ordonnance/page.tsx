@@ -163,7 +163,7 @@ export default function OrdonnancePage() {
         </div>
 
         {/* Boutons secondaires */}
-        <div className="flex justify-center gap-4 mt-4">
+        <div className="flex flex-wrap justify-center gap-4 mt-4">
           <a
             href={`https://wa.me/${PHARMACIE.whatsapp}?text=Bonjour,%20je%20souhaite%20renouveler%20mon%20ordonnance`}
             target="_blank"
