@@ -6,19 +6,20 @@ import { lienReservation, type ProduitPara } from '@/lib/selection-para'
 export default function SelectionPara({ produits }: { produits: ProduitPara[] }) {
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+      {/* Mobile : cartes à faire glisser, sur toute la largeur de l'écran (le parent a un px-6). Dès md : grille. */}
+      <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
         {produits.map((produit) => (
           <article
             key={produit.id}
-            className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-row md:flex-col"
+            className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col shrink-0 w-[78%] max-w-80 only:w-full only:max-w-none snap-start md:w-auto md:max-w-none"
           >
-            <div className="relative w-28 h-28 m-3 mr-0 rounded-xl overflow-hidden shrink-0 md:m-0 md:rounded-none md:w-full md:h-auto md:aspect-square bg-gray-100">
+            <div className="relative w-full aspect-square shrink-0 bg-gray-100">
               {produit.image_url ? (
                 <Image
                   src={produit.image_url}
                   alt={[produit.nom, produit.format].filter(Boolean).join(', ')}
                   fill
-                  sizes="(max-width: 768px) 112px, 33vw"
+                  sizes="(max-width: 768px) 80vw, 33vw"
                   className="object-cover"
                 />
               ) : (
@@ -33,15 +34,15 @@ export default function SelectionPara({ produits }: { produits: ProduitPara[] })
                   {produit.offre}
                 </span>
               )}
-              <h3 className="font-bold text-gray-900 leading-snug">{produit.nom}</h3>
-              <p className="text-xs font-medium text-gray-500 mb-2">{produit.format}</p>
+              <h3 className="font-bold text-gray-900 text-lg md:text-base leading-snug">{produit.nom}</h3>
+              <p className="text-sm md:text-xs font-medium text-gray-500 mb-2">{produit.format}</p>
               <p className="text-sm text-gray-600 leading-relaxed mb-4 flex-1">{produit.description}</p>
               <a
                 href={lienReservation(produit)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Réserver ${produit.nom} sur WhatsApp`}
-                className="btn-navy self-start"
+                className="btn-navy justify-center py-3 md:py-2.5 md:self-start"
               >
                 <MessageCircle size={15} /> Réserver
               </a>
